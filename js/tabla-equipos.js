@@ -261,8 +261,19 @@
   }
   function cerrarMenu() { menu.hidden = true; actual = null; activo = -1; }
 
+  // Al terminar la serie: cierra el teclado y desliza la tabla al inicio (I / R / DESCRIPCIÓN)
+  function volverAlInicio(input) {
+    if (input && input.blur) input.blur();
+    cerrarMenu();
+    ultimoX = 0;
+    window.scrollTo({ left: 0, top: window.pageYOffset, behavior: "smooth" });
+  }
+
   function siguienteCampo(input) {
-    var campos = Array.prototype.slice.call(input.closest("tr").querySelectorAll("input[type=text]"));
+    var tr = input.closest("tr");
+    if (input.dataset.lista === "marca") { serie(tr).focus(); return; }   // de MARCA salta directo a Nº SERIE
+    if (input.dataset.campo === "serie") { volverAlInicio(input); return; } // serie (o cantidad) lista: vuelve al inicio
+    var campos = Array.prototype.slice.call(tr.querySelectorAll("input[type=text]"));
     var sig = campos[campos.indexOf(input) + 1];
     if (sig) sig.focus();
   }
@@ -299,7 +310,7 @@
       alLeer: function (texto) {
         s.value = String(texto).toUpperCase().trim();
         s.classList.remove("eq-err");
-        if (registrarSerie(tr, s.value)) s.focus();                       // se queda en la celda escaneada
+        if (registrarSerie(tr, s.value)) volverAlInicio(s);              // serie escaneada: vuelve al inicio de la tabla
       },
       alError: function (msg) { aviso("error", "No se pudo usar la cámara", msg); }
     });
@@ -626,6 +637,12 @@
           else { confirmarCelda(t); cerrarMenu(); siguienteCampo(t); }   // texto libre
           return;
         }
+      }
+      // Enter en Nº SERIE (escrita a mano): vuelve al inicio de la tabla
+      if (e.key === "Enter" && t.dataset && t.dataset.campo === "serie" && t.value.trim()) {
+        e.preventDefault();
+        volverAlInicio(t);
+        return;
       }
       // Enter en el MAC/PON de la última fila agrega otra fila
       if (e.key === "Enter" && t.dataset && t.dataset.campo === "mac" && t.value.trim() && t.closest("tr") === tbody.lastElementChild) {

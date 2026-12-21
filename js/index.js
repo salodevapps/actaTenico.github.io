@@ -408,6 +408,10 @@ if(radioInstalacion.checked || radioPostVenta.checked || radioManto.checked || r
 
             if (sotActa.value.trim() !== "") { 
                 arrayPlantilla.push("📌​  *Sot* : "  + sotActa.value);
+                var codClienteActa = document.getElementById("txtCodCliente");
+                if (codClienteActa && codClienteActa.value.trim() !== "") {
+                    arrayPlantilla.push("👤  *Cod. Cliente* : "  + codClienteActa.value.trim());
+                }
             }else{
                 
               mesajeToastError("Digite el Nº SOT");
@@ -466,10 +470,6 @@ if(radioInstalacion.checked || radioPostVenta.checked || radioManto.checked || r
                             //    arrayPlantilla.push("💡​ *Cod. solución* : " +  '\n' + textoCodSol+  '\n' );
                             // }
             // 
-              if (txtInconveniente && txtInconveniente.value.trim() !== "") { 
-                arrayPlantilla.push("⁉️ *¿Cómo se encontró el servicio?* : "  +  '\n');
-                arrayPlantilla.push('_'+txtInconveniente.value.trim()+'_'+ '\n');
-              }
               if (textoCodSol.trim() !== "") { 
                 arrayPlantilla.push("💡​ *Cod. solución* : " +  '\n' + textoCodSol+  '\n' );
                 }
@@ -516,7 +516,13 @@ if(radioInstalacion.checked || radioPostVenta.checked || radioManto.checked || r
 
 
 
-             if (txtObservacionesTecnico.value.trim() !== "") { 
+            // 3.1 (solo mantenimiento/reclamo): va justo antes de Observaciones
+            if (radioServicioRealizado.trim() == "manto" && txtInconveniente && txtInconveniente.value.trim() !== "") {
+                arrayPlantilla.push("⁉️ *¿Cómo se encontró el servicio?* : "  +  '\n');
+                arrayPlantilla.push('_'+txtInconveniente.value.trim()+'_'+ '\n');
+            }
+
+             if (txtObservacionesTecnico.value.trim() !== "") {
                 arrayPlantilla.push("⚠️ *Observaciónes* : "  +  '\n');
                 arrayPlantilla.push('_'+txtObservacionesTecnico.value+'_'+ '\n');
                 // alert(txtObservacionesTecnico.value);
@@ -600,6 +606,10 @@ function validacionActa(){
 
      // 3) Cliente
      if (txtCliente.value.trim() == "") return fallo(txtCliente, "Digite nombre del Cliente ");
+
+     // 3b) Cod. Cliente (obligatorio)
+     var codCliente = document.getElementById("txtCodCliente");
+     if (codCliente && codCliente.value.trim() == "") return fallo(codCliente, "Es obligatorio el campo <b>Cod. Cliente</b>. Ayudarás a identificar servicios realizados recientemente a este cliente en la contrata <b>(GARANTÍAS)</b>.");
 
      // 4) 1.1 Plataforma
      if (!document.querySelector('input[name="plataforma"]:checked')) {
