@@ -44,26 +44,32 @@
   });
 })();
 
-/* Recuerda también el último "Contratista" en este navegador.
-   Si se deja vacío, se borra lo guardado y vuelve el valor por defecto (Cicsa). */
+/* Recuerda también en este navegador: Contratista, Distrito y Provincia.
+   Si un campo se deja vacío, se borra lo guardado (el Contratista vuelve a "Cicsa"). */
 (function () {
   "use strict";
-  var CLAVE = "acta_ultimo_contratista";
-  var campo = document.getElementById("txtContratista");
-  if (!campo) return;
+  var RECORDAR = [
+    { id: "txtContratista", clave: "acta_ultimo_contratista" },
+    { id: "txtDistrito",    clave: "acta_ultimo_distrito" },
+    { id: "txtProvincia",   clave: "acta_ultimo_provincia" }
+  ];
+  RECORDAR.forEach(function (r) {
+    var campo = document.getElementById(r.id);
+    if (!campo) return;
 
-  try { var g = localStorage.getItem(CLAVE); if (g) campo.value = g; } catch (e) { /* modo privado */ }
+    try { var g = localStorage.getItem(r.clave); if (g) campo.value = g; } catch (e) { /* modo privado */ }
 
-  function guardar() {
-    var v = campo.value.trim();
-    try { if (v) localStorage.setItem(CLAVE, v); else localStorage.removeItem(CLAVE); } catch (e) { /* modo privado */ }
-  }
-  campo.addEventListener("change", guardar);
-  campo.addEventListener("blur", guardar);
-  window.addEventListener("pagehide", guardar);
-  document.addEventListener("visibilitychange", function () { if (document.hidden) guardar(); });
-  ["btnFotoActa", "btnCopiarPortapapeles", "btnWhatsapp"].forEach(function (c) {
-    var b = document.querySelector("." + c);
-    if (b) b.addEventListener("click", guardar, true);
+    function guardar() {
+      var v = campo.value.trim();
+      try { if (v) localStorage.setItem(r.clave, v); else localStorage.removeItem(r.clave); } catch (e) { /* modo privado */ }
+    }
+    campo.addEventListener("change", guardar);
+    campo.addEventListener("blur", guardar);
+    window.addEventListener("pagehide", guardar);
+    document.addEventListener("visibilitychange", function () { if (document.hidden) guardar(); });
+    ["btnFotoActa", "btnCopiarPortapapeles", "btnWhatsapp"].forEach(function (c) {
+      var b = document.querySelector("." + c);
+      if (b) b.addEventListener("click", guardar, true);
+    });
   });
 })();
