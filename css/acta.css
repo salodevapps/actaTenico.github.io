@@ -484,6 +484,21 @@ exto{
     height: 50px;
 }
 
+/* 3.1 Inconveniente: versión de texto que se ve en la imagen (igual que el comentario técnico) */
+.impresion_inco{
+    display: none;
+    box-sizing: border-box;
+    width: 945px;
+    min-height: 50px;
+    margin: 0;
+    padding: 4px;
+    border: 1px solid black;
+    text-align: justify;
+    overflow-wrap: break-word;
+    white-space: pre-wrap;
+    font-style: italic;
+}
+
 .cont_motivo_sol{
     display: flex;
 }
@@ -1075,7 +1090,7 @@ font-style: italic;
 
 /* Forzar OpenSans-Regular en TODA la aplicación (inputs, botones, listas y alertas no la heredan por defecto) */
 html, body, input, textarea, button, select, option, label, td, th,
-.swal2-popup, .swal2-popup *, #eqMenu, #matMenu{
+.swal2-popup, .swal2-popup *, #eqMenu, #matMenu, #solMenu{
     font-family: 'OpenRegular', 'Open Sans', Arial, sans-serif !important;
 }
 

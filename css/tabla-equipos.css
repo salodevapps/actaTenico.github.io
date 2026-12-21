@@ -100,7 +100,7 @@
 @keyframes eqParpadeo{ 50%{ box-shadow: inset 0 0 0 3px rgba(211,47,47,.8); } }
 
 /* ---------- Menú desplegable (compartido por todas las celdas) ---------- */
-#eqMenu, #matMenu{
+#eqMenu, #matMenu, #solMenu{
     position: fixed;
     z-index: 1000;
     margin: 0;
@@ -115,16 +115,30 @@
     overscroll-behavior: contain;
     box-sizing: border-box;
 }
-#eqMenu[hidden], #matMenu[hidden]{ display: none; }
-#eqMenu li, #matMenu li{
+#eqMenu[hidden], #matMenu[hidden], #solMenu[hidden]{ display: none; }
+#eqMenu li, #matMenu li, #solMenu li{
     padding: 9px 10px;
     cursor: pointer;
     border-radius: 3px;
     border-bottom: 1px solid rgb(211, 197, 70);
 }
-#eqMenu li.eq-activo, #eqMenu li:hover, #matMenu li.eq-activo, #matMenu li:hover{ background-color: #ebe9d4; }
-#eqMenu li.eq-vacio, #matMenu li.eq-vacio{ color: #555; cursor: default; font-style: italic; }
-#eqMenu mark, #matMenu mark{ background: #ffd54a; color: inherit; }
+#eqMenu li.eq-activo, #eqMenu li:hover, #matMenu li.eq-activo, #matMenu li:hover, #solMenu li.eq-activo, #solMenu li:hover{ background-color: #ebe9d4; }
+#eqMenu li.eq-vacio, #matMenu li.eq-vacio, #solMenu li.eq-vacio{ color: #555; cursor: default; font-style: italic; }
+#eqMenu mark, #matMenu mark, #solMenu mark{ background: #ffd54a; color: inherit; }
+/* ---------- 3.2 Cód. solución: un color por grupo ---------- */
+#solMenu li.sol-g{ background-color: var(--sol-bg, #fff); border-left: 6px solid var(--sol-c, #999); border-bottom: 1px solid rgba(0,0,0,.08); margin: 1px 0; }
+#solMenu li.sol-g b{ color: var(--sol-c, #333); }
+#solMenu li.sol-g.eq-activo, #solMenu li.sol-g:hover{ background-color: var(--sol-bg, #fff); filter: brightness(.9); box-shadow: inset 0 0 0 2px var(--sol-c, #999); }
+#solMenu li.sol-nuevo{ margin-top: 8px; }
+#solMenu li.sol-EQ{ --sol-bg:#dbeafe; --sol-c:#1d4ed8; }
+#solMenu li.sol-AB{ --sol-bg:#dcfce7; --sol-c:#15803d; }
+#solMenu li.sol-FI{ --sol-bg:#ffedd5; --sol-c:#c2410c; }
+#solMenu li.sol-DE{ --sol-bg:#ede9fe; --sol-c:#6d28d9; }
+#solMenu li.sol-IN{ --sol-bg:#ccfbf1; --sol-c:#0f766e; }
+#solMenu li.sol-PC{ --sol-bg:#fce7f3; --sol-c:#be185d; }
+#solMenu li.sol-MO{ --sol-bg:#e5e7eb; --sol-c:#374151; }
+#solMenu li.sol-TE{ --sol-bg:#fee2e2; --sol-c:#b91c1c; }
+
 
 /* =====================================================================
    MODO CAPTURA (botón "Descargar"): deja la tabla igual al formulario

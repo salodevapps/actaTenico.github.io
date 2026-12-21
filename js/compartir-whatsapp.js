@@ -26,6 +26,9 @@ function compartirActaWhatsApp(){
     const textoComent = coment.value;
     impr.textContent = textoComent;
     coment.style.display = 'none'; impr.style.display = 'block';
+    const inco = document.getElementById('txtInconveniente'), imprInco = document.getElementById('impresion_inco');
+    imprInco.textContent = inco.value;
+    inco.style.display = 'none'; imprInco.style.display = 'block';
     if (window.EquiposTabla) EquiposTabla.modoCaptura(true);
 
     const volverScroll = EquiposTabla.irAlOrigen();
@@ -35,6 +38,7 @@ function compartirActaWhatsApp(){
     if (window.EquiposTabla) EquiposTabla.modoCaptura(false);
     volverScroll();
     coment.value = textoComent; coment.style.display = 'block'; impr.style.display = 'none';
+    inco.style.display = ''; imprInco.style.display = 'none';
     ids.forEach((id, i) => document.getElementById(id).placeholder = phs[i]);
 
     Swal.fire({ title: "Preparando imagen...", allowOutsideClick: false, showConfirmButton: false,

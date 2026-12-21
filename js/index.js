@@ -169,6 +169,7 @@ radioMigracion = document.getElementById("servicioMigracion");
 
 
     txtObservacionesTecnico =document.getElementById("coment_tec");
+    txtInconveniente =document.getElementById("txtInconveniente");
     cont_impresion =document.getElementById("cont_impresion");
 
 
@@ -465,6 +466,10 @@ if(radioInstalacion.checked || radioPostVenta.checked || radioManto.checked || r
                             //    arrayPlantilla.push("💡​ *Cod. solución* : " +  '\n' + textoCodSol+  '\n' );
                             // }
             // 
+              if (txtInconveniente && txtInconveniente.value.trim() !== "") { 
+                arrayPlantilla.push("⁉️ *¿Cómo se encontró el servicio?* : "  +  '\n');
+                arrayPlantilla.push('_'+txtInconveniente.value.trim()+'_'+ '\n');
+              }
               if (textoCodSol.trim() !== "") { 
                 arrayPlantilla.push("💡​ *Cod. solución* : " +  '\n' + textoCodSol+  '\n' );
                 }
@@ -737,6 +742,11 @@ resultado  =validacionActa();
 
   const textoComentTecnico = document.getElementById('coment_tec').value;
   document.getElementById('cont_impresion').textContent = textoComentTecnico;
+  // 3.1 Inconveniente: mismo cambio textarea -> texto para la imagen
+  const textoInco = document.getElementById('txtInconveniente').value;
+  document.getElementById('impresion_inco').textContent = textoInco;
+  document.getElementById('txtInconveniente').style.display = 'none';
+  document.getElementById('impresion_inco').style.display = 'block';
 
   document.getElementById('coment_tec').style.display = 'none';
    document.getElementById('cont_impresion').style.display = 'block';
@@ -765,6 +775,8 @@ resultado  =validacionActa();
 
   document.getElementById('coment_tec').style.display = 'block';
    document.getElementById('cont_impresion').style.display = 'none';
+  document.getElementById('txtInconveniente').style.display = '';
+  document.getElementById('impresion_inco').style.display = 'none';
 
 
 
@@ -970,117 +982,111 @@ const arrayCodigosSolucion = [
 ];
 
 
-const listaCodSolucion = document.getElementById("lista_cod_solucion");
-const codSolucion = document.getElementById("txtCodSolucion1");
-const  descripcionCodSolucion = document.getElementById("txtDescripCodSolucion1");
+/* Lista filtrable para "COD" de 3.2 (misma lógica y estilo que "Nombre Mat." de 1.5) */
+(function () {
+  "use strict";
+  // "Descripción CODIGO" -> { cod, desc }
+  var OPCIONES = arrayCodigosSolucion
+    .map(function (t) { return t.trim().replace(/\s+/g, " "); })
+    .filter(Boolean)
+    .map(function (t) {
+      var m = t.match(/^(.*)\s+(\S+)$/);
+      var o = m ? { cod: m[2], desc: m[1], txt: m[2] + " — " + m[1] } : { cod: t, desc: "", txt: t };
+      o.grupo = o.cod.replace(/[^A-Za-z].*$/, "").toUpperCase();
+      return o;
+    });
+  var menu, actual = null, items = [], activo = -1;
+  function norm(t) { return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
+  function descDe(i) { var td = i.closest("td"), sig = td && td.nextElementSibling; return sig ? sig.querySelector("input") : null; }
 
-codSolucion.onkeyup = function() {
-    let result = [];
-    let input = codSolucion.value;
-    if(input.length) {
-        result = arrayCodigosSolucion.filter(
-            
-                (keyword)=>{
-                            return keyword.toLowerCase().includes(input.toLowerCase());
-                        }
-        );
-        console.log(result);
+  function pintar() {
+    var q = norm(actual.value.trim());
+    items = OPCIONES.filter(function (o) { return norm(o.txt).indexOf(q) !== -1; });
+    menu.innerHTML = "";
+    if (!items.length) {
+      var v = document.createElement("li"); v.className = "eq-vacio";
+      v.textContent = "Sin coincidencias: se guardará lo que escribas"; menu.appendChild(v);
     }
-    mostrarResultado(result);
-    if(!result.length) {
-        listaCodSolucion.innerHTML = "";
-    }
-} 
+    items.forEach(function (o, idx) {
+      var li = document.createElement("li"), p = q ? norm(o.txt).indexOf(q) : -1;
+      var fin = p >= 0 ? p + q.length : -1, nc = o.desc ? o.cod.length : 0;
+      // cortes: fin del código (negrita) y la coincidencia (resaltado)
+      var cortes = [0, o.txt.length, nc];
+      if (p >= 0) cortes.push(p, fin);
+      cortes = cortes.filter(function (x, i, a) { return a.indexOf(x) === i; }).sort(function (x, y) { return x - y; });
+      for (var k = 0; k < cortes.length - 1; k++) {
+        var ini = cortes[k], t = o.txt.slice(ini, cortes[k + 1]);
+        if (!t) continue;
+        var nodo = document.createTextNode(t);
+        if (p >= 0 && ini >= p && ini < fin) { var m = document.createElement("mark"); m.appendChild(nodo); nodo = m; }
+        if (ini < nc) { var b = document.createElement("b"); b.appendChild(nodo); nodo = b; }
+        li.appendChild(nodo);
+      }
+      // color por grupo (EQ, PC, TE, FI…) y separación al cambiar de grupo
+      li.className = "sol-g sol-" + o.grupo;
+      if (idx > 0 && items[idx - 1].grupo !== o.grupo) li.classList.add("sol-nuevo");
+      li.addEventListener("mousedown", function (e) { e.preventDefault(); elegir(o); });
+      menu.appendChild(li);
+    });
+    activo = items.length ? 0 : -1; marcar(); posicionar();
+  }
+  function marcar() {
+    Array.prototype.forEach.call(menu.querySelectorAll("li:not(.eq-vacio)"), function (li, i) {
+      li.classList.toggle("eq-activo", i === activo);
+      if (i === activo) {
+        if (li.offsetTop < menu.scrollTop) menu.scrollTop = li.offsetTop;
+        else if (li.offsetTop + li.offsetHeight > menu.scrollTop + menu.clientHeight) menu.scrollTop = li.offsetTop + li.offsetHeight - menu.clientHeight;
+      }
+    });
+  }
+  function posicionar() {
+    if (!actual || menu.hidden) return;
+    // ancho de toda la fila (COD + ACCIONES) para que se lea la descripción
+    var r = actual.getBoundingClientRect(), fila = (actual.closest("tr") || actual).getBoundingClientRect();
+    var vv = window.visualViewport, top = vv ? vv.offsetTop : 0, alto = vv ? vv.height : window.innerHeight;
+    var abajo = top + alto - r.bottom - 8, arriba = r.top - top - 8;
+    var w = Math.min(Math.max(fila.width, 260), window.innerWidth - 8);
+    menu.style.width = w + "px";
+    menu.style.left = Math.max(4, Math.min(r.left, window.innerWidth - w - 4)) + "px";
+    var up = abajo < 170 && arriba > abajo;
+    menu.style.maxHeight = Math.max(110, Math.min(260, up ? arriba : abajo)) + "px";
+    menu.style.top = up ? Math.max(top + 4, r.top - menu.offsetHeight - 2) + "px" : (r.bottom + 2) + "px";
+  }
+  function abrir(i) { actual = i; menu.hidden = false; pintar(); }
+  function cerrar() { menu.hidden = true; actual = null; }
+  function elegir(o) {
+    var i = actual, d = descDe(i);
+    i.value = o.cod;
+    if (d) { d.value = o.desc; d.dispatchEvent(new Event("input", { bubbles: true })); }
+    cerrar();
+    i.dispatchEvent(new Event("input", { bubbles: true }));
+    i.blur();
+  }
 
-
-
-
-function mostrarResultado(result) {
-     
-        const content = result.map((list)=>{
-             
-            return "<li onclick=seleccionCodSolucion(this)>" + list.trim() + "</li>";
-        });
-        listaCodSolucion.innerHTML = "<ul>" + content.join('') + "</ul>";
-}
-
-
-
-
-function seleccionCodSolucion(list){
-    codSolucion.value = list.innerHTML;
-    cadenaCodSolucion = codSolucion.value;
-    let codigo = cadenaCodSolucion.slice(cadenaCodSolucion.length- 4, cadenaCodSolucion.length);
-
-
-    let descripcionCodigo =  cadenaCodSolucion.slice(0, cadenaCodSolucion.length-4)
-    
-
-    codSolucion.value = codigo;
-    descripcionCodSolucion.value =descripcionCodigo; 
-    listaCodSolucion.innerHTML = "";
-
-}
-
-
-
-
-
-
-
-
-
-
-
-
-// ----------------
-const listaCodSolucion2 = document.getElementById("lista_cod_solucion2");
-const codSolucion2 = document.getElementById("txtCodSolucion2");
-const  descripcionCodSolucion2 = document.getElementById("txtDescripCodSolucion2");
-
-codSolucion2.onkeyup = function() {
-    let result2 = [];
-    let input2 = codSolucion2.value;
-    if(input2.length) {
-        result2 = arrayCodigosSolucion.filter(
-            
-                (keyword)=>{
-                            return keyword.toLowerCase().includes(input2.toLowerCase());
-                        }
-        );
-        console.log(result2);
-    }
-    mostrarResultado2(result2);
-    if(!result2.length) {
-        listaCodSolucion2.innerHTML = "";
-    }
-} 
-
-
-function mostrarResultado2(result2) {
-     
-        const content = result2.map((list)=>{
-             
-            return "<li onclick=seleccionCodSolucion2(this)>" + list.trim() + "</li>";
-        });
-        listaCodSolucion2.innerHTML = "<ul>" + content.join('') + "</ul>";
-}
-
-
-function seleccionCodSolucion2(list){
-    codSolucion2.value = list.innerHTML;
-    cadenaCodSolucion2 = codSolucion2.value;
-    let codigo = cadenaCodSolucion2.slice(cadenaCodSolucion2.length- 4, cadenaCodSolucion2.length);
-
-
-    let descripcionCodigo2 =  cadenaCodSolucion2.slice(0, cadenaCodSolucion2.length-4)
-    
-
-    codSolucion2.value = codigo;
-    descripcionCodSolucion2.value =descripcionCodigo2; 
-    listaCodSolucion2.innerHTML = "";
-
-}
+  function iniciar() {
+    menu = document.getElementById("solMenu");
+    var campos = document.querySelectorAll(".cod_solucion input.input_codigo");
+    if (!menu || !campos.length) return;
+    Array.prototype.forEach.call(campos, function (c) {
+      c.setAttribute("autocomplete", "off");
+      c.addEventListener("focus", function () { abrir(c); });
+      c.addEventListener("click", function () { abrir(c); });
+      c.addEventListener("input", function () { if (document.activeElement === c) abrir(c); });
+      c.addEventListener("blur", function () { if (actual === c) cerrar(); });
+      c.addEventListener("keydown", function (e) {
+        if (menu.hidden) return;
+        if (e.key === "ArrowDown") { e.preventDefault(); if (items.length) activo = (activo + 1) % items.length; marcar(); }
+        else if (e.key === "ArrowUp") { e.preventDefault(); if (items.length) activo = (activo - 1 + items.length) % items.length; marcar(); }
+        else if (e.key === "Escape") cerrar();
+        else if (e.key === "Enter" && activo >= 0) { e.preventDefault(); elegir(items[activo]); }
+      });
+    });
+    window.addEventListener("resize", posicionar);
+    window.addEventListener("scroll", posicionar, true);
+    if (window.visualViewport) window.visualViewport.addEventListener("resize", posicionar);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar); else iniciar();
+})();
 
 // --------
 
