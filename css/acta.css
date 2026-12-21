@@ -112,6 +112,33 @@ display: flex;
     padding-top: 40px;
 }
 
+/* Botón "Recuperar" encima del Nº de acta (no sale en la imagen) */
+.cabecera .numero_acta{ position: relative; }
+.acciones-cabecera{
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+}
+.btnRecuperar{
+    font-size: 15px;
+    font-weight: bold;
+    padding: 6px 14px;
+    color: rgb(117, 60, 31);
+    background-color: rgb(255, 230, 171);
+    border: 1px solid rgb(238, 138, 56);
+    border-radius: 5px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.btnRecuperar:hover:not(:disabled){ box-shadow: 0 0 10px rgb(246, 154, 108); }
+.btnRecuperar:disabled{ opacity: .45; cursor: not-allowed; }
+.btnRecuperar i{ padding-right: 4px; }
+.btnBorrar{ color: #fff; background-color: #c0392b; border-color: #a93226; }
+.btnBorrar:hover:not(:disabled){ box-shadow: 0 0 10px rgba(192, 57, 43, .55); }
+
 .cabecera .numero_acta{
     width: 300px;
     font-size: 25px;

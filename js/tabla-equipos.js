@@ -690,6 +690,15 @@
     opcionesCaptura: opcionesCaptura,
     irAlOrigen: irAlOrigen,
     agregarFila: agregarFila,
+    // Vuelve a aplicar las reglas de cada fila sin perder la serie/cantidad (lo usa "Recuperar")
+    refrescar: function () {
+      Array.prototype.forEach.call(tbody.rows, function (tr) {
+        var s = serie(tr), v = s.value;
+        aplicarReglas(tr);
+        s.value = v;
+      });
+      ajustarAnchoDescripcion();
+    },
     series: series
   };
   window.seriesEscaneadas = series;        // mismo arreglo, con un nombre fácil de recordar
