@@ -25,7 +25,7 @@ window.EQUIPOS_CATALOGO = {
 
   equipos: {
     "ONT":             { "ZTE": [], "HUAWEI": [], "SAGEMCOM": [] },
-    "EMTA 3.0":        { "ARRIS": [], "SAGEMCOM": [], "INFINITY": [], "CISCO": [] },
+    "EMTA 3.0":        { "ARRIS": [], "SAGEMCOM": [], "CISCO": [] },
     "EMTA 3.1":        { "ARRIS": [], "SAGEMCOM": [], "INFINITY": []},
     "DECO HD":         { "MOTOROLA": [], "ARRIS": [] },
     "DECO BASICO":     { "MOTOROLA": [], "ARRIS": [] },
