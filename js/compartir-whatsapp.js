@@ -13,6 +13,7 @@ function compartirActaWhatsApp(){
     window.plantillaSilenciosa = false;
     const plantilla = window.ultimaPlantilla;
     if (!plantilla) return;           // la validación ya mostró el error
+    if (window.sumarVisita) window.sumarVisita();   // compartir también suma al contador de visitas
 
     const sot = ($("#sot").val() || "acta").trim();
     const nombreArchivo = sot + ".png";
