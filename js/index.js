@@ -173,8 +173,37 @@ radioMigracion = document.getElementById("servicioMigracion");
     cont_impresion =document.getElementById("cont_impresion");
 
 
-txtHoraInicio.value =`${hora-2}:${min}`;
-txtHoraTermino.value=`${hora}:${min}`;
+// Horas en formato 24 h con 2 dígitos (ej. 05:00).
+// Hora Salida = hora actual. Hora Inicio = Salida menos lo que dura el servicio:
+//   Instalación / Migración -> 2 h;  Post venta / Mantenimiento / Retiro de equipos -> 1 h
+function dosDigitos(n){ return (n < 10 ? "0" : "") + n; }
+function formatoHora(fecha){ return dosDigitos(fecha.getHours()) + ":" + dosDigitos(fecha.getMinutes()); }
+function horasDelServicio(){
+    var sel = document.querySelector('input[name="servicioRealizado"]:checked');
+    var v = sel ? sel.value : "";
+    return (v === "post" || v === "manto" || v === "retiroEQ") ? 1 : 2;   // sin marcar: 2 h, como antes
+}
+function calcularHoraInicio(){
+    // parte de la Hora Salida escrita (si es válida); si no, de la hora actual
+    var m = /^(\d{1,2}):(\d{2})$/.exec(txtHoraTermino.value.trim());
+    var salida = new Date(hoy.getTime());
+    if (m) salida.setHours(Number(m[1]), Number(m[2]), 0, 0);
+    var inicio = new Date(salida.getTime() - horasDelServicio() * 3600000);   // cruza medianoche bien (00:30 - 1h = 23:30)
+    txtHoraInicio.value = formatoHora(inicio);
+}
+txtHoraTermino.value = formatoHora(hoy);
+calcularHoraInicio();
+// al marcar o desmarcar el Servicio Realizado se recalcula la Hora Inicio
+document.querySelectorAll('input[name="servicioRealizado"]').forEach(function(r){
+    r.addEventListener("click", function(){ setTimeout(calcularHoraInicio, 0); });
+});
+// si escriben la hora sin el 0 (5:00), se completa al salir del campo (05:00)
+[txtHoraInicio, txtHoraTermino].forEach(function(c){
+    c.addEventListener("blur", function(){
+        var m = /^(\d{1,2}):(\d{2})$/.exec(c.value.trim());
+        if (m && Number(m[1]) < 24 && Number(m[2]) < 60) c.value = dosDigitos(Number(m[1])) + ":" + m[2];
+    });
+});
 
 
 const loadingText = document.querySelector(".loading");
