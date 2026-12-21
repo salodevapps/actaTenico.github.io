@@ -16,16 +16,17 @@
    ===================================================================== */
 window.EQUIPOS_CATALOGO = {
   descripciones: [
-    "DECO HD", "EMTA", "ONT", "IPTV", "DECO BASICO", "REPETIDOR MESH",
-    "REPETIDOR PLUME", "SWITCH", "IPTV SOUND BOX", "TELEFONO", "CONTROL"
+    "DECO HD", "EMTA 3.0", "EMTA 3.1", "ONT", "IPTV", "DECO BASICO", "REPETIDOR MESH",
+    "REPETIDOR PLUME", "SWITCH", "IPTV SOUND BOX", "TELEFONOS", "CONTROLES"
   ],
 
-  cantidad: ["TELEFONO", "CONTROL"],
+  cantidad: ["TELEFONOS", "CONTROLES"],
   cantidades: ["1", "2", "3", "4", "5"],
 
   equipos: {
     "ONT":             { "ZTE": [], "HUAWEI": [], "SAGEMCOM": [] },
-    "EMTA":            { "ARRIS": [], "SAGEMCOM": [], "INFINITY": [], "CISCO": [] },
+    "EMTA 3.0":        { "ARRIS": [], "SAGEMCOM": [], "INFINITY": [], "CISCO": [] },
+    "EMTA 3.1":        { "ARRIS": [], "SAGEMCOM": [], "INFINITY": []},
     "DECO HD":         { "MOTOROLA": [], "ARRIS": [] },
     "DECO BASICO":     { "MOTOROLA": [], "ARRIS": [] },
     "IPTV":            { "ZTE": [], "SHENZHEN SEI": [] },
@@ -33,7 +34,7 @@ window.EQUIPOS_CATALOGO = {
     "SWITCH":          { "TP-LINK": [], "D-LINK": [], "HUAWEI": [], "CISCO": [] },
     "REPETIDOR MESH":  { "ZTE": [], "HUAWEI": [] },
     "REPETIDOR PLUME": { "AX3000": [], "CASTLENET": [] },
-    "TELEFONO":        { "PANASONIC": [], "GRANDSTREAM": [], "YEALINK": [] },
-    "CONTROL":         { "HUAWEI": [], "ZTE": [], "SKYWORTH": [] }
+    "TELEFONO":        { "ECCOS": [], "GRANDSTREAM": [], "YEALINK": [] },
+    "CONTROLES":         { "ZTE": [], "ECCOS": [], "SKYWORTH": [] }
   }
 };
