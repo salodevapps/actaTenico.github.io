@@ -9,9 +9,17 @@
     
     <link rel="preload" href="./font/OpenSans/OpenSans-Regular.ttf" as="font" type="font/ttf" crossorigin>
     <title>Acta de servicio</title>
+    <!-- App instalable (acceso directo en el celular) -->
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#7fb0dc">
+    <link rel="icon" type="image/png" href="./img/icono-192.png">
+    <link rel="apple-touch-icon" href="./img/icono-180.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Acta Técnico">
 
 
-    <link rel="stylesheet" href="./css/acta.css?v=20261136">
+    <link rel="stylesheet" href="./css/acta.css?v=20261137">
     <link rel="stylesheet" href="./css/tabla-equipos.css?v=20261139">
     <link rel="stylesheet" href="./sweetAlert2/sweetalert2.min.css">
   
@@ -42,7 +50,7 @@
                 <div class="cabecera_izquierda">
                     <div class="titulo">
                          <div class="titulo_acta">ACTA DE SERVICIO TÉCNICO</div>
-                         <div class="numero_acta"><div class="acciones-cabecera" data-html2canvas-ignore="true"><button type="button" id="btnRecuperar" class="btnRecuperar"><i class="fa-solid fa-clock-rotate-left"></i> Recuperar</button><button type="button" id="btnBorrar" class="btnRecuperar btnBorrar"><i class="fa-solid fa-eraser"></i> Borrar</button></div>Nº 7939559</div>
+                         <div class="numero_acta"><div class="acciones-cabecera" data-html2canvas-ignore="true"><button type="button" id="btnRecuperar" class="btnRecuperar"><i class="fa-solid fa-clock-rotate-left"></i> Recuperar</button><button type="button" id="btnInstalar" class="btnRecuperar btnInstalar"><img src="./img/icono-192.png" alt=""> Acta Técnico</button><button type="button" id="btnBorrar" class="btnRecuperar btnBorrar"><i class="fa-solid fa-eraser"></i> Borrar</button></div>Nº 7939559</div>
                     </div>
                     <div class="titulo_info_cliente">
                         INFORMACIÓN  DEL CLIENTE
@@ -772,6 +780,7 @@
 <script src="./js/materiales-lista.js?v=20261127"></script>
 <script src="./js/acta-recuperar.js?v=20261128"></script>
 <script src="./js/tecnico-guardado.js?v=20261129"></script>
+<script src="./js/instalar-app.js?v=20261127"></script>
 <script src="./js/contador-visitas.js?v=20261128"></script>
 <script src="./js/compartir-whatsapp.js?v=20261129"></script>
 </body>

@@ -136,6 +136,10 @@ display: flex;
 .btnRecuperar:hover:not(:disabled){ box-shadow: 0 0 10px rgb(246, 154, 108); }
 .btnRecuperar:disabled{ opacity: .45; cursor: not-allowed; }
 .btnRecuperar i{ padding-right: 4px; }
+.btnInstalar{ display: inline-flex; align-items: center; gap: 5px; color: #2f5f8f; background-color: #e3effb; border-color: #7fb0dc; }
+.btnInstalar[hidden]{ display: none; }
+.btnInstalar img{ width: 18px; height: 18px; border-radius: 3px; }
+.btnInstalar:hover:not(:disabled){ box-shadow: 0 0 10px rgba(127, 176, 220, .7); }
 .btnBorrar{ color: #fff; background-color: #c0392b; border-color: #a93226; }
 .btnBorrar:hover:not(:disabled){ box-shadow: 0 0 10px rgba(192, 57, 43, .55); }
 
