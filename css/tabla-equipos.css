@@ -184,6 +184,11 @@ div.campo-err{ outline-offset: 2px; border-radius: 4px; }
 .panel-otras-int{ overflow: hidden; display: flex; flex-wrap: wrap; gap: 10px; }
 .panel-otras.abierto .panel-otras-int{ padding-top: 2px; }
 
+/* ---------- Contador de visitas (no sale en la imagen) ---------- */
+.contador-visitas{ margin-top: 12px; font-size: 14px; color: #6b6b6b; }
+.contador-visitas[hidden]{ display: none; }
+.contador-visitas i{ padding-right: 4px; color: rgb(238, 138, 56); }
+
 /* =====================================================================
    Altura de celda = altura del input; modo "enfocado" (más cómodo al digitar)
    ===================================================================== */
