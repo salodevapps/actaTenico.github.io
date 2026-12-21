@@ -185,7 +185,8 @@ div.campo-err{ outline-offset: 2px; border-radius: 4px; }
 .panel-otras.abierto .panel-otras-int{ padding-top: 2px; }
 
 /* ---------- Contador de visitas (no sale en la imagen) ---------- */
-.contador-visitas{ margin-top: 12px; font-size: 14px; color: #6b6b6b; }
+/* arriba a la izquierda de la página (se va al hacer scroll, no tapa el acta al llenarla) */
+.contador-visitas{ position: absolute; top: 1px; left: 6px; z-index: 50; padding: 1px 8px; font-size: 12px; line-height: 15px; color: #6b6b6b; background: rgba(255, 255, 255, .9); border: 1px solid rgb(238, 138, 56); border-radius: 12px; }
 .contador-visitas[hidden]{ display: none; }
 .contador-visitas i{ padding-right: 4px; color: rgb(238, 138, 56); }
 
