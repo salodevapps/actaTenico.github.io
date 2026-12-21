@@ -19,8 +19,8 @@
     <meta name="apple-mobile-web-app-title" content="Acta Técnico">
 
 
-    <link rel="stylesheet" href="./css/acta.css?v=20261137">
-    <link rel="stylesheet" href="./css/tabla-equipos.css?v=20261139">
+    <link rel="stylesheet" href="./css/acta.css?v=20261141">
+    <link rel="stylesheet" href="./css/tabla-equipos.css?v=20261143">
     <link rel="stylesheet" href="./sweetAlert2/sweetalert2.min.css">
   
 
@@ -49,8 +49,8 @@
 
                 <div class="cabecera_izquierda">
                     <div class="titulo">
-                         <div class="titulo_acta">ACTA DE SERVICIO TÉCNICO</div>
-                         <div class="numero_acta"><div class="acciones-cabecera" data-html2canvas-ignore="true"><button type="button" id="btnRecuperar" class="btnRecuperar"><i class="fa-solid fa-clock-rotate-left"></i> Recuperar</button><button type="button" id="btnInstalar" class="btnRecuperar btnInstalar"><img src="./img/icono-192.png" alt=""> Acta Técnico</button><button type="button" id="btnBorrar" class="btnRecuperar btnBorrar"><i class="fa-solid fa-eraser"></i> Borrar</button></div>Nº 7939559</div>
+                         <div class="titulo_acta"><div class="contador-visitas" id="contadorVisitas" data-html2canvas-ignore="true" hidden><i class="fa-solid fa-eye"></i> <b id="numVisitas"></b> visitas</div>ACTA DE SERVICIO TÉCNICO</div>
+                         <div class="numero_acta"><div class="acciones-cabecera" data-html2canvas-ignore="true"><button type="button" id="btnRecuperar" class="btnRecuperar"><i class="fa-solid fa-clock-rotate-left"></i> Recuperar</button><button type="button" id="btnBorrar" class="btnRecuperar btnBorrar"><i class="fa-solid fa-eraser"></i> Borrar</button></div>Nº 7939559</div>
                     </div>
                     <div class="titulo_info_cliente">
                         INFORMACIÓN  DEL CLIENTE
@@ -743,7 +743,9 @@
         </div>
     </div>
 </div>
-<div class="contador-visitas" id="contadorVisitas" data-html2canvas-ignore="true" hidden><i class="fa-solid fa-eye"></i> <b id="numVisitas"></b> visitas</div>
+<div class="barra-superior" data-html2canvas-ignore="true">
+    <button type="button" id="btnInstalar" class="btnInstalar"><img src="./img/icono-192.png" alt=""> Crear acceso directo</button>
+</div>
 <span id="plantilla">
 
 
